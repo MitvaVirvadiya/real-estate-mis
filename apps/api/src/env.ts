@@ -14,4 +14,6 @@ export function requireEnv(name: string): string {
 
 export const DATABASE_URL = requireEnv("DATABASE_URL");
 export const API_PORT = Number(Deno.env.get("API_PORT") ?? "8787");
-export const WEB_ORIGIN = Deno.env.get("WEB_ORIGIN") ?? "http://localhost:3000,http://localhost:3100";
+export const WEB_ORIGIN =
+  Deno.env.get("WEB_ORIGIN") ??
+  "http://localhost:3000,http://127.0.0.1:3000,http://localhost:3100,http://127.0.0.1:3100";

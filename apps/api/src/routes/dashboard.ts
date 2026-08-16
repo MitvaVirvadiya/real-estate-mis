@@ -39,7 +39,7 @@ dashboardRoutes.get("/dashboard", async (c) => {
   sites.sort((a, b) => b.enterpriseValueInr - a.enterpriseValueInr);
 
   const portfolioEv = sites.reduce((s, p) => s + p.enterpriseValueInr, 0);
-  const portfolioCollected = sites.reduce((s, p) => s + p.collected, 0);
+  const portfolioCollected = sites.reduce((s, p) => s + p.collectedInr, 0);
   const portfolioSold = sites.reduce((s, p) => s + p.soldCount, 0);
   const portfolioUnits = sites.reduce((s, p) => s + p.totalUnits, 0);
 

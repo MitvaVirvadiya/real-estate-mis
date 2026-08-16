@@ -39,7 +39,7 @@ export type Money = {
 };
 
 export function pickMoney(m: Money | undefined, unit: InrUnit): string {
-  if (!m) return "₹\u00a00";
+  if (!m || typeof m.inr !== "number" || Number.isNaN(m.inr)) return "₹\u00a00";
   if (unit === "lakh") return m.lakh;
   if (unit === "abs") return m.abs;
   if (unit === "cr") return m.cr;

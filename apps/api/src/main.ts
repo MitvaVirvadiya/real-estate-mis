@@ -10,7 +10,18 @@ import { unitRoutes } from "./routes/units.ts";
 
 const app = new Hono();
 
-const origins = WEB_ORIGIN.split(",").map((s) => s.trim()).filter(Boolean);
+const origins = Array.from(
+  new Set(
+    WEB_ORIGIN.split(",")
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .flatMap((o) => [
+        o,
+        o.replace("localhost", "127.0.0.1"),
+        o.replace("127.0.0.1", "localhost"),
+      ]),
+  ),
+);
 
 app.use(
   "*",
@@ -44,4 +55,4 @@ app.onError((err, c) => {
 });
 
 console.log(`CYANOTYPE api on :${API_PORT}  (origin ${WEB_ORIGIN})`);
-Deno.serve({ port: API_PORT }, app.fetch);
+Deno.serve({ hostname: "0.0.0.0", port: API_PORT }, app.fetch);
