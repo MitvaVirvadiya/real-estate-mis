@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "lib": ["deno.window"]
+  },
+  "imports": {
+    "hono": "jsr:@hono/hono@^4.7.4",
+    "hono/cors": "jsr:@hono/hono@^4.7.4/cors",
+    "drizzle-orm": "npm:drizzle-orm@0.39.3",
+    "drizzle-orm/pg-core": "npm:drizzle-orm@0.39.3/pg-core",
+    "drizzle-orm/postgres-js": "npm:drizzle-orm@0.39.3/postgres-js",
+    "postgres": "npm:postgres@3.4.5",
+    "zod": "npm:zod@3.24.2",
+    "@std/dotenv": "jsr:@std/dotenv@^0.225.3"
+  },
+  "tasks": {
+    "dev": "deno run --allow-net --allow-env --allow-read --allow-sys --allow-ffi --watch src/main.ts",
+    "start": "deno run --allow-net --allow-env --allow-read --allow-sys --allow-ffi src/main.ts",
+    "seed": "deno run --allow-net --allow-env --allow-read --allow-sys --allow-ffi src/seed.ts"
+  },
+  "nodeModulesDir": "auto",
+  "unstable": ["sloppy-imports"]
+}
